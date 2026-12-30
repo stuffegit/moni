@@ -69,7 +69,6 @@ bool configure_serial(int fd) {
   tty.c_cc[VMIN] = 1; // read blocks for at least 1 byte
   tty.c_cc[VTIME] = 0;
 
-  // No clue but it works
   if (tcsetattr(fd, TCSANOW, &tty) != 0) {
     perror("tcsetattr");
     return false;
